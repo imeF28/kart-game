@@ -28,7 +28,7 @@ public class WebsocketInitializer extends HttpServlet
             container.setDefaultMaxSessionIdleTimeout(5 * 60 * 1000);
 
             // Simple registration of your WebSocket endpoints.
-            container.addEndpoint(MyWebsocket.class);
+            container.addEndpoint(ConnectionWebsocket.class);
 
         }
         catch (DeploymentException x)
