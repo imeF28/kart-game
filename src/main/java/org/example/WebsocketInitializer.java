@@ -20,14 +20,12 @@ public class WebsocketInitializer extends HttpServlet
         try
         {
             // Retrieve the ServerContainer from the ServletContext attributes.
-            System.out.println(getServletContext());
             ServerContainer container = (ServerContainer)getServletContext().getAttribute(ServerContainer.class.getName());
 
-            // Configure the ServerContainer.
+            // Config
             container.setDefaultMaxTextMessageBufferSize(128 * 1024);
             container.setDefaultMaxSessionIdleTimeout(5 * 60 * 1000);
 
-            // Simple registration of your WebSocket endpoints.
             container.addEndpoint(ConnectionWebsocket.class);
 
         }

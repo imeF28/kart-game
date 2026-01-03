@@ -23,21 +23,10 @@ public class Main
         // Static
         context.setBaseResourceAsString("webapp");
         context.addServlet(DefaultServlet.class, "/");
-        // context.addServlet(MyServlet.class, "/");
 
+        // Websocket Config
         JakartaWebSocketServletContainerInitializer.configure(context, null);
         context.addServlet(WebsocketInitializer.class, "/test");
-        System.out.println(context.getServletContext());
-
-        // Static files
-//        WebAppContext webApp = new WebAppContext();
-//        webApp.setContextPath("/");
-//        webApp.setWar("/webapp");
-//        handlers.addHandler(webApp);
-
-
-
-        new Room();
 
         System.out.println("Server starting");
         server.start();

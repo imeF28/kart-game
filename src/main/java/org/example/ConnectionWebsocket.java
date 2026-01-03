@@ -8,18 +8,25 @@ import jakarta.websocket.server.ServerEndpoint;
 
 import java.io.IOException;
 
-@ServerEndpoint("/test")
+@ServerEndpoint(
+        value="/test",
+        encoders={ GameStateEncoder.class },
+        decoders={  }
+)
 public class ConnectionWebsocket
 {
     Session session;
+//    Player player;
 
     @OnOpen
     public void onOpen(Session session) throws IOException
     {
         this.session = session;
 
-        System.out.println("Hello websocket!" + session);
-        System.out.println(this);
+        System.out.println("Connection: " + session);
+
+        Room room = RoomManager.getInstance().getRandomRoom();
+        room.addPlayer(this);
     }
 
     @OnMessage

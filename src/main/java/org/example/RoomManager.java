@@ -35,6 +35,18 @@ public class RoomManager
         return rooms;
     }
 
+    public Room getRandomRoom()
+    {
+        if (rooms.size() > 0)
+        {
+            int idx = (int) (Math.random() * rooms.size());
+
+            return rooms.get(idx);
+        }
+        else
+            return addRoom();
+    }
+
     public void removeRoom(Room room)
     {
         rooms.remove(room);
